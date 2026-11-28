@@ -156,7 +156,7 @@ Transport estimates do not rearrange the itinerary or shift reservations. Public
 
 `EXCHANGE_RATE_URL` can point to an HTTPS provider accepting `base` and `symbols` and returning a date/rates object. `EXCHANGE_RATE_KEY` is sent server-side as a Bearer token. Adapt the provider response if needed; no public rate feed is assumed. Each expense saves its own rate snapshot and date.
 
-Paid Google features require explicit operator approval and server-side usage reservations capped at $10 per UTC calendar month. Daily, minute and concurrency limits also apply. The legacy AI and automatic exchange-provider endpoints are disabled. See [paid-feature approvals and cost controls](docs/paid-feature-controls.md) for approval steps, deployment and provider-side limits.
+Paid Google features require explicit operator approval. Each account can make up to 1,000 paid requests per UTC day, subject to minute and concurrency limits. Daily and monthly estimated-dollar cutoffs are disabled. The legacy AI and automatic exchange-provider endpoints are disabled. See [paid-feature approvals and cost controls](docs/paid-feature-controls.md) for approval steps, deployment and provider-side limits.
 
 ## Money rules
 
@@ -194,7 +194,7 @@ npm run preview -- --port 4173
 
 Visit `http://127.0.0.1:4173/Wayfarer/`. Invitation URLs, callbacks, legal links, the manifest, and offline caches respect the base path. Refresh after a production deployment if the browser still shows an older cached interface.
 
-Google Maps/Places/Routes usage, Supabase usage beyond plan allowances and SMTP delivery can incur charges. The app reserves a conservative $10 monthly allowance for approved paid requests, but this does not cap the total provider invoice. Browser-key abuse and infrastructure charges need provider-side quotas and spend controls. See [the operator guide](docs/paid-feature-controls.md).
+Google Maps/Places/Routes usage, Supabase usage beyond plan allowances and SMTP delivery can incur charges. The app tracks estimated usage, but no monthly spending cutoff is enforced. Browser-key abuse and infrastructure charges need provider-side quotas and spend controls. See [the operator guide](docs/paid-feature-controls.md).
 
 ## Verification and remaining limits
 

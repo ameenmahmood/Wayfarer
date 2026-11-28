@@ -48,6 +48,15 @@ beforeAll(async () => {
       "utf8",
     ),
   );
+  await db.exec(
+    readFileSync(
+      new URL(
+        "../supabase/migrations/015_remove_monthly_limit.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
 }, 20000);
 beforeEach(async () => {
   await db.exec(`reset role; truncate public.place_coordinate_cache,public.paid_feature_access,public.paid_service_usage,public.paid_service_leases;
@@ -55,6 +64,28 @@ beforeEach(async () => {
     insert into public.paid_feature_access(user_id,approved) values('${owner}',true),('${friend}',true);`);
 });
 afterAll(() => db.close());
+
+it("does not enforce a monthly cutoff when disabled, while retaining the daily request limit", async () => {
+  await db.exec(`update paid_service_settings set monthly_cents=null,daily_cents=null,user_daily_cents=null;
+    insert into paid_service_usage(scope,window_start,hits,cents) values
+      ('global:month',date_trunc('month',now() at time zone 'UTC') at time zone 'UTC',10000,100000),
+      ('user:${owner}:day',date_trunc('day',now() at time zone 'UTC') at time zone 'UTC',999,5000);`);
+  const allowed = await reserve();
+  expect(allowed.allowed).toBe(true);
+  await release(allowed.lease_id);
+  expect(await reserve()).toMatchObject({
+    allowed: false,
+    reason: expect.stringContaining("daily paid-request limit"),
+  });
+  expect((await reserve(friend)).allowed).toBe(true);
+  expect(
+    (
+      await db.query<any>(
+        "select cents from paid_service_usage where scope='global:month'",
+      )
+    ).rows[0].cents,
+  ).toBe(100010);
+});
 
 it("allows the 1000th daily request and blocks the 1001st without a misleading dollar cutoff", async () => {
   await db.exec(`update paid_service_settings set daily_cents=null,user_daily_cents=null;

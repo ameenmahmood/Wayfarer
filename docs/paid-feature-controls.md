@@ -32,7 +32,7 @@ revocation blocks new requests; it cannot cancel a provider request already sent
 
 | Control | Default |
 | --- | --- |
-| Site monthly reserved usage | $10 USD |
+| Site monthly spending/request cutoff | Disabled |
 | Site daily estimated-dollar cutoff | Disabled |
 | Account daily paid requests | 1,000 |
 | Account daily estimated-dollar cutoff | Disabled |
@@ -62,7 +62,8 @@ usage. A 12-stop matrix reserves $2.88, including both chunks. Prices were check
 against [Google's global price list](https://developers.google.com/maps/billing-and-pricing/pricing)
 on November 24, 2026. Review these reservations if APIs, fields, billing terms or
 pricing change. Provider free allowances are ignored. This is a usage estimate,
-not a billing integration or a guarantee of a $10 total invoice.
+not a billing integration. With monetary cutoffs disabled, this ledger does not
+limit the provider invoice.
 The ledger begins at zero when deployed; it does not import charges incurred
 earlier in the month or charges from other projects using the same billing account.
 
@@ -70,7 +71,7 @@ The legacy AI and automatic exchange-provider endpoints are disabled, including
 for approved users, because they are unused/unpriced by these controls. Manual
 rates remain available. Do not re-enable them without adding budget reservations.
 
-`paid_service_settings.user_daily_requests` controls the per-account daily request limit. Migration 013 raises it from 100 to 1,000 and sets both `daily_cents` and `user_daily_cents` to NULL, disabling the former $3 daily estimate cutoffs. Existing usage and monthly accounting are preserved. The $10 monthly reservation ceiling is still estimated usage, not the Google invoice, and can stop usage before 1,000 daily requests.
+`paid_service_settings.user_daily_requests` controls the per-account daily request limit. Migration 013 raises it from 100 to 1,000 and sets both `daily_cents` and `user_daily_cents` to NULL, disabling the former $3 daily estimate cutoffs. Existing usage and monthly accounting are preserved. Migration 015 also sets `monthly_cents` to NULL, removing the monthly cutoff entirely. Estimated-cost accounting remains informational while these monetary limits are unset.
 
 `paid_service_settings` can lower the limits. Its monthly setting cannot exceed
 1000 cents. Set `enabled=false` to stop new paid requests immediately. View
@@ -93,7 +94,7 @@ are billed per element. Disable unused APIs, review usage and set budget alerts.
 Google budget alerts do **not** stop spending. Previously exposed keys may need
 rotation; frontend changes cannot revoke an old key.
 
-Supabase and SMTP traffic are outside this $10 Google-service reservation ledger.
+Supabase and SMTP traffic are outside this Google-service accounting ledger.
 Check your Supabase plan's Spend Cap coverage and Auth email rate limits. CAPTCHA
 can reduce signup/email abuse but is not a substitute for approval and quotas.
 No IP limiter is claimed here: IP-based enforcement needs a trusted ingress with
