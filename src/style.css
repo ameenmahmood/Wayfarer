@@ -7569,11 +7569,10 @@ html {
   gap: 8px;
   width: calc(100% - 62px);
   margin: 0 0 0 62px;
-  padding: 8px 4px;
-  min-height: 36px;
+  padding: 4px;
+  min-height: 28px;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--border);
   border-radius: 0;
   color: var(--muted);
   font-size: 12px;
@@ -7595,5 +7594,5 @@ html {
 .connection-booking dd { margin: 0; overflow-wrap: anywhere; }
 .map-route-distance { background: white; border: 1px solid #bdd2c5; border-radius: 6px; padding: 3px 6px; }
 @media (max-width: 650px) {
-  .trip-active .activity-connection { margin-left: 48px; width: calc(100% - 48px); font-size: 12px; padding: 7px 2px; }
+  .trip-active .activity-connection { margin-left: 48px; width: calc(100% - 48px); font-size: 12px; padding: 4px 2px; }
 }
