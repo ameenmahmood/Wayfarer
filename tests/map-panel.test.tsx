@@ -14,16 +14,33 @@ vi.stubEnv("VITE_GOOGLE_MAPS_BROWSER_KEY", "public-test-key");
 import MapPanel from "../src/MapPanel";
 import MapWorkspace from "../src/MapWorkspace";
 import { clearTransportRouteCache } from "../src/transportRoutes";
-let markers: any[], map: any, mapOptions: any, polylines: any[];
+let routeLabels: any[],
+  markers: any[],
+  map: any,
+  mapOptions: any,
+  polylines: any[];
 beforeEach(() => {
   clearTransportRouteCache();
   markers = [];
+  routeLabels = [];
   polylines = [];
   mapOptions = undefined;
   service.api.mockReset();
   map = { fitBounds: vi.fn(), setZoom: vi.fn(), setCenter: vi.fn() };
   window.google = {
     maps: {
+      Size: class {
+        constructor(
+          public width: number,
+          public height: number,
+        ) {}
+      },
+      Point: class {
+        constructor(
+          public x: number,
+          public y: number,
+        ) {}
+      },
       Map: class {
         constructor(_element: HTMLElement, options: any) {
           mapOptions = options;
@@ -45,7 +62,10 @@ beforeEach(() => {
         constructor(options: any) {
           this.id = options.title;
           Object.assign(this, { options });
-          markers.push(this);
+          (options.label?.className === "map-route-distance"
+            ? routeLabels
+            : markers
+          ).push(this);
         }
         addListener(_event: string, fn: any) {
           this.listener = fn;
@@ -148,11 +168,15 @@ it("draws walking and driving legs with their own routes and distance labels", a
   expect(activePaths().some((path) => path.options.strokeOpacity === 0.8)).toBe(
     true,
   );
-  expect(markers.some((marker) => marker.options.label?.text === "800 m")).toBe(
-    true,
-  );
   expect(
-    markers.some((marker) => marker.options.label?.text === "2.4 km"),
+    routeLabels.some(
+      (marker) => marker.options.label?.text === "1 → 2 · 800 m",
+    ),
+  ).toBe(true);
+  expect(
+    routeLabels.some(
+      (marker) => marker.options.label?.text === "2 → 3 · 2.4 km",
+    ),
   ).toBe(true);
   activePaths()[0].addListener.mock.calls.find(
     (call: any[]) => call[0] === "click",
@@ -498,11 +522,11 @@ it("draws a dashed airport connection while requesting only the ground route, wi
     strokeOpacity: 0,
     icons: [{ repeat: "14px" }],
   });
-  expect(markers.slice(-3).map((marker) => marker.options.label)).toEqual([
-    "✈",
-    "✈",
-    "3",
-  ]);
+  const icons = markers
+    .slice(-3)
+    .map((marker) => decodeURIComponent(marker.options.icon.url));
+  expect(icons[0]).toContain('data-activity-type="Flight"');
+  icons.forEach((svg, index) => expect(svg).toContain(`>${index + 1}</text>`));
   expect(map.fitBounds.mock.calls.at(-1)[0].points).toEqual([
     { lat: 25.8, lng: -80.3 },
     { lat: 10.9, lng: -74.8 },

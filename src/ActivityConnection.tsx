@@ -19,12 +19,16 @@ export default function ActivityConnection({
   estimate,
   canEdit,
   onSelect,
+  fromNumber,
+  toNumber,
 }: {
   previous: Entity<Entry>;
   entry: Entity<Entry>;
   estimate: ActivityEstimate;
   canEdit: boolean;
   onSelect: (id: string) => void;
+  fromNumber?: number;
+  toNumber?: number;
 }) {
   const leg = { previous, entry },
     arrival = savedArrival(leg),
@@ -60,7 +64,7 @@ export default function ActivityConnection({
     <>
       <button
         className="activity-connection"
-        aria-label={`Travel from ${previous.data.title} to ${entry.data.title}: ${booking ? `${booking.title || booking.transport} · ` : ""}${text}`}
+        aria-label={`Travel from ${previous.data.title} to ${entry.data.title}: ${booking ? `${booking.title || booking.transport} · ` : ""}${text}${fromNumber !== undefined && toNumber !== undefined ? ` · Route ${fromNumber} to ${toNumber}` : ""}`}
         onClick={() => {
           onSelect(entry.id);
           setManual(arrival?.manualMinutes !== undefined);
@@ -68,6 +72,11 @@ export default function ActivityConnection({
           setOpen(true);
         }}
       >
+        {fromNumber !== undefined && toNumber !== undefined && (
+          <span className="connection-numbers">
+            {fromNumber} → {toNumber}
+          </span>
+        )}
         <Icon size={15} aria-hidden="true" />
         <span>
           {booking && <strong>{booking.title || booking.transport} · </strong>}
@@ -81,6 +90,11 @@ export default function ActivityConnection({
       {open && (
         <Modal title="Travel between activities" onClose={() => setOpen(false)}>
           <p className="connection-endpoints">
+            {fromNumber !== undefined && toNumber !== undefined && (
+              <b>
+                {fromNumber} → {toNumber} ·{" "}
+              </b>
+            )}
             {previous.data.title} → {entry.data.title}
           </p>
           <p className="connection-estimate" role="status">

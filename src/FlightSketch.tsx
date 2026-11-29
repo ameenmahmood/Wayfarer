@@ -1,8 +1,10 @@
 import type { Entity, Entry } from "./model";
 import { type FlightConnection } from "./flights";
 import { transportMapEndpoints } from "./transport";
+import { ActivityMapSymbol } from "./activityIdentity";
 export default function FlightSketch({
   entries,
+  numbers,
   flights,
   focused,
   fitMode,
@@ -10,6 +12,7 @@ export default function FlightSketch({
   onSelect,
 }: {
   entries: Entity<Entry>[];
+  numbers: Record<string, number>;
   flights: FlightConnection[];
   focused?: FlightConnection;
   fitMode: "all" | "flight" | "local";
@@ -113,17 +116,15 @@ export default function FlightSketch({
                 }
               }}
             >
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r="8"
-                fill="#467568"
-                stroke="white"
-                strokeWidth="2"
-              />
+              <g transform={`translate(${p.x - 18} ${p.y - 18})`}>
+                <ActivityMapSymbol
+                  type={entry.data.type}
+                  number={numbers[entry.id]}
+                />
+              </g>
               <text
                 x={p.x}
-                y={p.y + 22}
+                y={p.y + 42}
                 textAnchor="middle"
                 fill="var(--text)"
                 fontSize="11"

@@ -11,16 +11,12 @@ import {
   Trash2,
   Pencil,
   MapPin,
-  Plane,
-  Building2,
-  Utensils,
   Bookmark,
   Route,
   ChevronRight,
   Menu as DragHandleIcon,
   ChevronDown,
   CalendarDays,
-  Car,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -42,6 +38,7 @@ import TransportEditor, { TransportFields } from "./TransportEditor";
 import { useTransportRoutes } from "./transportRoutes";
 import { useActivityRoutes } from "./activityRoutes";
 import ActivityConnection from "./ActivityConnection";
+import { activityIcon, activityNumbers } from "./activityIdentity";
 
 import { preservesTransfers } from "./transfers";
 import NearbyPlaces from "./NearbyPlaces";
@@ -155,6 +152,7 @@ export default function Itinerary({
     filtered,
     view !== "saved" && !mapOnly,
   );
+  const numbers = activityNumbers(filtered);
   const dayEntries = filtered.filter((e) => e.data.date === date);
   const alerts = itineraryAlerts(dayEntries, entries, transportEstimates);
   function revealEntry(id: string, edit = false) {
@@ -229,18 +227,8 @@ export default function Itinerary({
         !!e.data.arrival?.booking &&
         (e.id === id || e.data.arrival.fromId === id),
     );
-  const Icon = (type: string) =>
-    type === "Flight"
-      ? Plane
-      : type === "Lodging"
-        ? Building2
-        : type === "Restaurant"
-          ? Utensils
-          : type === "Transportation"
-            ? Car
-            : MapPin;
   const renderEntry = (e: Entity<Entry>, i: number, list: Entity<Entry>[]) => {
-    const EIcon = Icon(e.data.type),
+    const EIcon = activityIcon(e.data.type),
       previous = list[i - 1],
       pin = e.data.placeId
         ? placeDetails[e.data.placeId] || pins?.[e.data.placeId]
@@ -260,6 +248,8 @@ export default function Itinerary({
             estimate={activityEstimates[e.id]}
             canEdit={canEdit}
             onSelect={setSelected}
+            fromNumber={numbers[previous.id]}
+            toNumber={numbers[e.id]}
           />
         )}
         <article
@@ -353,6 +343,9 @@ export default function Itinerary({
             <div className="plan-top">
               <span className={`type-icon ${e.data.type.toLowerCase()}`}>
                 <EIcon size={18} />
+                <span className="activity-number-badge" aria-hidden="true">
+                  {numbers[e.id]}
+                </span>
               </span>
               <h3>{e.data.title}</h3>
               <span

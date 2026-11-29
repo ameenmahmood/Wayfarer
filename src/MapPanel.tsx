@@ -12,6 +12,11 @@ import { api, demo } from "./store";
 import { Notice, Button } from "./ui";
 import FlightSketch from "./FlightSketch";
 import MapPopover from "./MapPopover";
+import {
+  activityNumbers,
+  activityMarkerUrl,
+  ActivityMapSymbol,
+} from "./activityIdentity";
 import { flightConnections } from "./flights";
 import {
   hasTransportLocation,
@@ -125,6 +130,7 @@ export default function MapPanel({
       ].map((entry) => [entry.id, entry]),
     ).values(),
   ];
+  const numbers = activityNumbers(entries);
   const positions = useRef(new Map<string, { lat: number; lng: number }>());
   const locationKey = JSON.stringify(
     mapEntries.map((e) => [
@@ -208,9 +214,24 @@ export default function MapPanel({
     positions.current.clear();
     const bounds = new window.google.maps.LatLngBounds();
     async function draw() {
-      const airportIds = new Set(
-        flights.flatMap((flight) => [flight.from.id, flight.to.id]),
-      );
+      const routeLabel = (position: any, text: string, id: string) => {
+        const label = new window.google.maps.Marker({
+          position,
+          map: map.current,
+          icon: { path: "M 0,0", scale: 0 },
+          label: {
+            text,
+            color: "#163d2c",
+            fontSize: "12px",
+            fontWeight: "600",
+            className: "map-route-distance",
+          },
+          title: text,
+          zIndex: 5,
+        });
+        label.addListener?.("click", () => onSelectRef.current(id));
+        paths.current.push(label);
+      };
       for (let i = 0; i < located.length; i++) {
         const e = located[i];
         let lat = e.data.lat,
@@ -237,14 +258,11 @@ export default function MapPanel({
         const marker = new window.google.maps.Marker({
           position,
           map: map.current,
-          label: airportIds.has(e.id)
-            ? "✈"
-            : entries.some((entry) => entry.id === e.id)
-              ? String(entries.findIndex((entry) => entry.id === e.id) + 1)
-              : groundEndpoints.find((endpoint) => endpoint.entry.id === e.id)
-                    ?.side === "from"
-                ? "A"
-                : "B",
+          icon: {
+            url: activityMarkerUrl(e.data.type, numbers[e.id]),
+            scaledSize: new window.google.maps.Size(46, 46),
+            anchor: new window.google.maps.Point(18, 18),
+          },
           title: e.data.title,
           zIndex: e.id === selected ? 10 : 1,
         });
@@ -308,6 +326,12 @@ export default function MapPanel({
           ),
         );
         paths.current.push(path);
+        if (numbers[flight.from.id] && numbers[flight.to.id])
+          routeLabel(
+            { lat: (from.lat + to.lat) / 2, lng: (from.lng + to.lng) / 2 },
+            `${numbers[flight.from.id]} → ${numbers[flight.to.id]} · Flight`,
+            flight.from.id,
+          );
       }
       for (const transport of groundTrips) {
         const result = transportEstimates[transport.id];
@@ -332,6 +356,19 @@ export default function MapPanel({
         groundPaths.current.set(transport.id, path);
         path.addListener?.("click", () => onSelectRef.current(transport.id));
         paths.current.push(path);
+        const from = transport.data.transport?.from?.entryId,
+          to = transport.data.transport?.to?.entryId;
+        if (from && to && numbers[from] && numbers[to]) {
+          const decoded = window.google.maps.geometry.encoding.decodePath(
+            result.polyline,
+          );
+          if (decoded.length)
+            routeLabel(
+              decoded[Math.floor(decoded.length / 2)],
+              `${numbers[from]} → ${numbers[to]}${result.distanceMeters !== undefined ? ` · ${formatRouteDistance(result.distanceMeters)}` : ""}`,
+              transport.id,
+            );
+        }
       }
       for (const leg of activityLegs(entries)) {
         const result = activityEstimates[leg.entry.id];
@@ -362,22 +399,11 @@ export default function MapPanel({
         path.addListener?.("click", () => onSelectRef.current(leg.entry.id));
         paths.current.push(path);
         if (result.distanceMeters !== undefined && decoded.length) {
-          const label = new window.google.maps.Marker({
-            position: decoded[Math.floor(decoded.length / 2)],
-            map: map.current,
-            icon: { path: "M 0,0", scale: 0 },
-            label: {
-              text: formatRouteDistance(result.distanceMeters),
-              color: "#163d2c",
-              fontSize: "12px",
-              fontWeight: "600",
-              className: "map-route-distance",
-            },
-            title: `${leg.previous.data.title} to ${leg.entry.data.title}`,
-            zIndex: 5,
-          });
-          label.addListener?.("click", () => onSelectRef.current(leg.entry.id));
-          paths.current.push(label);
+          routeLabel(
+            decoded[Math.floor(decoded.length / 2)],
+            `${numbers[leg.previous.id]} → ${numbers[leg.entry.id]} · ${formatRouteDistance(result.distanceMeters)}`,
+            leg.entry.id,
+          );
         }
       }
     }
@@ -622,6 +648,7 @@ export default function MapPanel({
       ) : flights.length ? (
         <FlightSketch
           entries={mapEntries}
+          numbers={numbers}
           flights={flights}
           focused={flights[0]}
           fitMode="all"
@@ -699,23 +726,12 @@ export default function MapPanel({
                   onClick={() => onSelect(e.id)}
                   className="map-pin"
                 >
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={selected === e.id ? 19 : 15}
-                    fill={selected === e.id ? "#bd724f" : "#467568"}
-                    stroke="white"
-                    strokeWidth="4"
-                  />
-                  <text
-                    x={x}
-                    y={y + 5}
-                    textAnchor="middle"
-                    fill="white"
-                    style={{ fontSize: 13, fontWeight: 700 }}
-                  >
-                    {i + 1}
-                  </text>
+                  <g transform={`translate(${x - 18} ${y - 18})`}>
+                    <ActivityMapSymbol
+                      type={e.data.type}
+                      number={numbers[e.id]}
+                    />
+                  </g>
                 </g>
               );
             })}
