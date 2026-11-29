@@ -11,7 +11,6 @@ import {
   Compass,
   Plus,
   ChevronRight,
-  ChevronDown,
   CalendarDays,
   MapPin,
   Wallet,
@@ -45,9 +44,7 @@ import {
   syncError,
   synchronize,
   userId,
-  userEmail,
   supabase,
-  save,
   deleteTrip,
 } from "./store";
 import {

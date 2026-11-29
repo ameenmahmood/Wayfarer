@@ -8,13 +8,7 @@ import {
 import { openDB } from "idb";
 import { fetchVisibleEntities } from "./syncPull";
 import { createClient } from "@supabase/supabase-js";
-import {
-  makeEntity,
-  uid,
-  type Entity,
-  type Mutation,
-  type Kind,
-} from "./model";
+import { uid, type Entity, type Mutation } from "./model";
 const env = import.meta.env;
 export const supabase =
   env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY
@@ -34,7 +28,7 @@ export let syncStatus = "Loading local data…";
 export let syncError = "";
 export let userId = "local-owner";
 export let userEmail = "";
-export async function refreshDisplayNames() {
+async function refreshDisplayNames() {
   const db = await dbPromise;
   if (demo) {
     applyProfiles((await db.get("meta", "demo-profiles")) || [], userId);
@@ -243,9 +237,6 @@ export async function saveBatch(
   changed();
   if (!demo) void synchronize();
   return results;
-}
-export async function create(kind: Kind, tripId: string, data: any) {
-  return save(makeEntity(kind, tripId, data, userId));
 }
 export async function remove(e: Entity) {
   await save({ ...e, deleted: true });

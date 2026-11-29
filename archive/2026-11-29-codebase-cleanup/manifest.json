@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-29",
+  "description": "Pre-cleanup originals of every modified or removed source/test file. Complete file snapshots preserve removed helpers, CSS rules, and test cases as well as deleted modules.",
+  "files": [
+    {
+      "path": "src/ActivityDetails.tsx",
+      "status": "modified in active code",
+      "bytes": 7829,
+      "sha256": "671b812680a0873e2452423e293e032083d75a4a69c0906c312505257e6cf790"
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "modified in active code",
+      "bytes": 36986,
+      "sha256": "2be21cfce6cc1ffdc24a2206b04fbb611b379a4f17fcdfe35e6d5752bd323280"
+    },
+    {
+      "path": "src/Members.tsx",
+      "status": "modified in active code",
+      "bytes": 10875,
+      "sha256": "6291f718204988ac16e960a013728e9ddfd4a710353e060751cdc6afce61c72b"
+    },
+    {
+      "path": "src/RoutePlanner.tsx",
+      "status": "removed from active code",
+      "bytes": 15840,
+      "sha256": "b763a4dbe57fe2f7437536c88d379a8df076ab510e66d5fa0ec3ecbff0f6a56f"
+    },
+    {
+      "path": "src/ScheduleAdjustments.tsx",
+      "status": "removed from active code",
+      "bytes": 13435,
+      "sha256": "1862280a1deef2936ad2f6975e4bd2d863be728f6d7a14335052103e800eefb1"
+    },
+    {
+      "path": "src/TravelLeg.tsx",
+      "status": "removed from active code",
+      "bytes": 17913,
+      "sha256": "44c9ae5cc97420ea82b3c8f1f90958dc9932fe97a59dfa84c4e4ec214b9226be"
+    },
+    {
+      "path": "src/activityRoutes.ts",
+      "status": "modified in active code",
+      "bytes": 5653,
+      "sha256": "41db85f6167f1d768245f5381a9388535528f71c6ff48e6cfdddb3b42d3cba8a"
+    },
+    {
+      "path": "src/adjustSchedule.ts",
+      "status": "removed from active code",
+      "bytes": 9110,
+      "sha256": "82224ac752995c30e07ef2508d4259cf502f5a55ad595d7ba34bd18feb8225a3"
+    },
+    {
+      "path": "src/covers.ts",
+      "status": "modified in active code",
+      "bytes": 3254,
+      "sha256": "131f31d44edcabac5bf720ac345c2ec8c64671edf63b6ce4661d603330de1606"
+    },
+    {
+      "path": "src/itineraryPresentation.ts",
+      "status": "modified in active code",
+      "bytes": 3297,
+      "sha256": "47bd2c99a717784a53da99fcb3c1c4a4e7e3a07de0675e109a2ad86bed531b98"
+    },
+    {
+      "path": "src/model.ts",
+      "status": "modified in active code",
+      "bytes": 4401,
+      "sha256": "4114203896ef902e9b7959f4eefa0505aea070fa71558931befba14f4a778f71"
+    },
+    {
+      "path": "src/placeCoordinates.ts",
+      "status": "modified in active code",
+      "bytes": 877,
+      "sha256": "0a63c92026549bd3b80a09d680a5fd50967610218812ae811343591198cb7456"
+    },
+    {
+      "path": "src/schedule.ts",
+      "status": "modified in active code",
+      "bytes": 7157,
+      "sha256": "168a793d2a6823d9b4bec195f3f196e91dba471bdab227d60d48714b3a73e724"
+    },
+    {
+      "path": "src/store.ts",
+      "status": "modified in active code",
+      "bytes": 18496,
+      "sha256": "f9f63bc15ff381d1fc7b0ded5ee73b4164fca76a4c9aa03a644be4e6adf7b934"
+    },
+    {
+      "path": "src/style.css",
+      "status": "modified in active code",
+      "bytes": 150986,
+      "sha256": "30b8d580981bf7daf4950939b02bf6bfa5841e8b7bb9408c7a185b63263df6a5"
+    },
+    {
+      "path": "src/transfers.ts",
+      "status": "modified in active code",
+      "bytes": 1046,
+      "sha256": "34647cefd83ae88c84a8992b075b4f1714fcbc2b17bd446157032948470dcb23"
+    },
+    {
+      "path": "src/ui.tsx",
+      "status": "modified in active code",
+      "bytes": 7640,
+      "sha256": "280404cbff0151d7aea55bbff00dd6ea806a87a075d3bcbad8d7e378b435fbf3"
+    },
+    {
+      "path": "src/workspace.css",
+      "status": "modified in active code",
+      "bytes": 21562,
+      "sha256": "2986891cb4f2f363f54af6a0df84cb7edff6694dd5c010eef6d0037725988ef0"
+    },
+    {
+      "path": "tests/adjust-schedule.test.ts",
+      "status": "removed from active code",
+      "bytes": 6829,
+      "sha256": "50262407226321eff95ac5f8d519e2b00126a4da6ccd74e3a7d924e2fddbca17"
+    },
+    {
+      "path": "tests/backend-audit.test.ts",
+      "status": "modified in active code",
+      "bytes": 15474,
+      "sha256": "b46dc27dcd4de74c95f00deef3d15bfbfbb17d594e577bd2fb7f44bd6dcc0a73"
+    },
+    {
+      "path": "tests/nearby-places.test.tsx",
+      "status": "modified in active code",
+      "bytes": 3831,
+      "sha256": "8b5f774e7e836fccb7b198764a874b240357117eee9db9314d6d35394cc0f05b"
+    },
+    {
+      "path": "tests/route-planner.test.tsx",
+      "status": "removed from active code",
+      "bytes": 8872,
+      "sha256": "9dc8b345fa80a38c974ed3978525ff6b6eee873238ee61adca20106e674e7bed"
+    },
+    {
+      "path": "tests/schedule-adjustments.test.tsx",
+      "status": "removed from active code",
+      "bytes": 5888,
+      "sha256": "f8875325ec8bdb133cc82fff9c6a6e7505f17cc2708683bacd7421d4e4a2733a"
+    },
+    {
+      "path": "tests/schedule.test.ts",
+      "status": "modified in active code",
+      "bytes": 4973,
+      "sha256": "94202e50874617516dd47260f9ff6cd94141a3925ea4676da22604558c280493"
+    },
+    {
+      "path": "tests/travel-controls.test.tsx",
+      "status": "modified in active code",
+      "bytes": 15632,
+      "sha256": "803265439fb345e36ab9566dd4f352ab067b8df1c421befc3df6ea52bd4c76d1"
+    }
+  ]
+}

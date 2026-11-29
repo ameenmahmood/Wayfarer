@@ -141,41 +141,6 @@ export function Empty({
     </div>
   );
 }
-export function Action({
-  children,
-  run,
-  className = "",
-}: {
-  children: ReactNode;
-  run: () => Promise<any>;
-  className?: string;
-}) {
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
-  return (
-    <>
-      <Button
-        className={className}
-        disabled={busy}
-        onClick={async () => {
-          setBusy(true);
-          setError("");
-          try {
-            await run();
-          } catch (e: any) {
-            setError(e.message);
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        {busy ? <LoaderCircle size={16} className="spin" /> : null}
-        {children}
-      </Button>
-      {error && <Notice tone="error">{error}</Notice>}
-    </>
-  );
-}
 export function useAsyncAction() {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");

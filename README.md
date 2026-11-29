@@ -198,7 +198,7 @@ Google Maps/Places/Routes usage, Supabase usage beyond plan allowances and SMTP 
 
 ## Verification and remaining limits
 
-**Latest verified suite: 201 passing tests across 27 files.** GitHub Actions runs the full suite and production build before deployment.
+**Latest verified suite: 266 passing tests across 33 files.** GitHub Actions runs the full suite and production build before deployment. See the [codebase cleanup audit](docs/codebase-cleanup.md) for removed legacy code and behavior-preservation checks.
 
 - Money tests cover currency precision, rounding, invalid and itemized splits, saved rates, balance reconciliation, settlements, repayments, edits/deletions, and CSV safety.
 - Time/route tests cover time zones, daylight-saving gaps/ambiguity, fixed reservations, multi-day lodging, conflicts, endpoints, unavailable routes, and proposal bounds.

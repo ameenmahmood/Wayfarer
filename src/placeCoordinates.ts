@@ -1,4 +1,4 @@
-export type PlaceCoordinates = {
+type PlaceCoordinates = {
   location: { latitude: number; longitude: number };
 };
 

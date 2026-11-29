@@ -14,7 +14,7 @@ export function activityTime(entry: Entry, estimate?: TransportEstimate) {
   }
 }
 
-export type ItineraryAlert = {
+type ItineraryAlert = {
   id: string;
   entryId: string;
   title: string;

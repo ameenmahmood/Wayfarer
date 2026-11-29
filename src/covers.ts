@@ -1,4 +1,3 @@
-export type CoverChoice = { id: string; position: number };
 export type CoverPreset = {
   id: string;
   name: string;

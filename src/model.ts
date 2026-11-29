@@ -8,7 +8,7 @@ export type Kind =
   | "template"
   | "idea"
   | "plannedCost";
-export type Person = { id: string; name: string; email?: string; role: Role };
+type Person = { id: string; name: string; email?: string; role: Role };
 export type Trip = {
   cover?: { id: string; position: number };
   title: string;
@@ -100,7 +100,7 @@ export type TransportPlan = {
     "taxi" | "car" | "bus" | "train" | "walk" | "bicycle" | "ferry" | "other";
   manualMinutes?: number;
 };
-export type SplitMode = "equal" | "exact" | "percentage" | "weighted";
+type SplitMode = "equal" | "exact" | "percentage" | "weighted";
 export type Expense = {
   title: string;
   category: string;

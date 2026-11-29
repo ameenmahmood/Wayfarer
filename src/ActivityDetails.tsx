@@ -8,7 +8,7 @@ import { Button } from "./ui";
 import { LegacyTravelDetails } from "./TransportEditor";
 import { flightTimingParts } from "./flights";
 
-export function activityDirections(entry: Entry) {
+function activityDirections(entry: Entry) {
   const destination =
     entry.placeId ||
     (entry.lat != null && entry.lng != null

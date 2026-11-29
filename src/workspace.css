@@ -1,10 +1,4 @@
 /* Responsive workspace: one agenda row per plan, details on demand. */
-.agenda-view .plan-card.transport-plan.is-expanded .plan-summary,
-.agenda-view .plan-card.transport-plan.is-expanded .plan-secondary,
-.agenda-view .plan-card.transport-plan .plan-summary,
-.agenda-view .plan-card.transport-plan .plan-secondary {
-  display: none;
-}
 .transport-inline-editor {
   padding: 0 16px 20px 68px;
 }
@@ -150,9 +144,6 @@
   .transport-field-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-  }
-  .transport-estimate > span {
-    margin-left: 0;
   }
   .transport-fields input,
   .transport-fields select,
@@ -443,7 +434,6 @@
   margin: 0;
 }
 .agenda-view .plan-top h3 {
-  font-size: 16px;
   line-height: 1.5;
   letter-spacing: -0.2px;
 }
@@ -456,7 +446,6 @@
 }
 .agenda-view .plan-top .plan-time {
   font-size: 14px;
-  font-weight: 500;
 }
 .agenda-view .activity-chevron {
   display: block;
@@ -478,13 +467,6 @@
 .agenda-view .plan-card:not(.is-expanded) .plan-google-pin {
   display: none;
 }
-.agenda-view .plan-card.is-expanded .plan-summary {
-  margin-top: 10px;
-}
-.agenda-view .plan-card.is-expanded .plan-secondary {
-  margin-top: 12px;
-  padding-top: 12px;
-}
 .agenda-view .plan-card .plan-actions {
   padding: 0 16px 12px 68px;
 }
@@ -498,19 +480,6 @@
 }
 .agenda-reordering .plan-top .type-icon {
   visibility: hidden;
-}
-.agenda-view .plan-card .activity-travel-details .travel-leg {
-  margin: 12px 0 0;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.agenda-view .activity-travel-details .travel-summary {
-  padding: 10px;
-}
-.agenda-view .activity-travel-details .agenda-linked-flight {
-  display: flex;
-  margin: 12px 0 0;
 }
 .agenda-view .day-aside .map-card {
   border: 1px solid var(--border);
@@ -557,9 +526,6 @@
 .mobile-more {
   display: none;
 }
-.more-sections[hidden] {
-  display: none;
-}
 @media (min-width: 651px) {
   .trip-active:not(.map-workspace) .breadcrumb-title {
     display: none;
@@ -572,17 +538,6 @@
     border: 0;
     color: var(--text);
     text-align: left;
-  }
-  .trip-active .mobile-trip-heading {
-    display: flex;
-    flex-direction: column;
-  }
-  .trip-active .mobile-trip-heading > span {
-    font-size: 19px;
-    font-weight: 700;
-  }
-  .trip-active .mobile-trip-heading > small {
-    font-size: 13px;
   }
 }
 @media (min-width: 1001px) {
@@ -655,17 +610,6 @@
     color: var(--text);
     text-align: left;
   }
-  .trip-active .mobile-trip-heading {
-    display: flex;
-    flex-direction: column;
-  }
-  .trip-active .mobile-trip-heading > span {
-    font-size: 19px;
-    font-weight: 700;
-  }
-  .trip-active .mobile-trip-heading > small {
-    font-size: 13px;
-  }
   .trip-active main {
     max-width: 1700px;
     padding: 20px 28px 36px;
@@ -706,12 +650,6 @@
     padding: 12px;
     gap: 8px;
     border-bottom: 0;
-  }
-  .trip-active .mobile-trip-heading > span {
-    font-size: 23px;
-  }
-  .trip-active .mobile-trip-heading > small {
-    font-size: 13px;
   }
   .trip-active .sync-indicator {
     font-size: 12px;
@@ -813,7 +751,6 @@
     border: 0;
     border-radius: 0;
     background: transparent;
-    padding: 8px 0;
     margin: 0 0 6px;
   }
   .agenda-view .day-heading .day-title {
@@ -927,33 +864,6 @@
   .tabs:has(.section-tab-members.active) .mobile-more summary {
     background: var(--green-soft);
     color: var(--green);
-  }
-  .more-sections {
-    position: fixed;
-    right: 12px;
-    bottom: calc(var(--mobile-nav-height) + 8px);
-    display: grid;
-    min-width: 200px;
-    padding: 6px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 30px #0003;
-  }
-  .more-sections button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    min-height: 48px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    text-align: left;
-    font-size: 15px;
-  }
-  .more-sections button:hover {
-    background: var(--green-soft);
   }
   .trip-active .section-navigation .grow,
   .trip-active .section-navigation .trip-role,

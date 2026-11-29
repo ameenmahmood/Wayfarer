@@ -2,9 +2,9 @@ import { displayNameFor } from "./profiles";
 import { pendingInvitation, clearInvitation } from "./invitation";
 import { useEffect, useState } from "react";
 import { appBaseUrl, appBasePath } from "./urls";
-import { Mail, UserPlus, ShieldCheck, Copy, Trash2 } from "lucide-react";
+import { Mail, UserPlus, ShieldCheck, Copy } from "lucide-react";
 import type { Trip, Entity, Role } from "./model";
-import { demo, save, supabase, userId, userEmail, synchronize } from "./store";
+import { demo, supabase, userId, userEmail, synchronize } from "./store";
 import { Button, Field, Notice, useAsyncAction } from "./ui";
 export default function Members({
   trip,

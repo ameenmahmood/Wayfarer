@@ -29,11 +29,3 @@ export function preservesTransfers(entries: Entity<Entry>[]) {
       entries[index - 1]?.id === entry.data.arrival.fromId,
   );
 }
-export function hasSavedTransfers(entries: Entity<Entry>[], date: string) {
-  return entries.some(
-    (entry) =>
-      !entry.deleted &&
-      entry.data.date === date &&
-      !!entry.data.arrival?.booking,
-  );
-}

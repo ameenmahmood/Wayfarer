@@ -10,8 +10,8 @@ import {
   type TransportEstimate,
 } from "./transportRoutes";
 
-export const WALKING_LIMIT_MINUTES = 20;
-export type ActivityLeg = { previous: Entity<Entry>; entry: Entity<Entry> };
+const WALKING_LIMIT_MINUTES = 20;
+type ActivityLeg = { previous: Entity<Entry>; entry: Entity<Entry> };
 export type ActivityEstimate = TransportEstimate & {
   mode: string;
   automatic: boolean;
