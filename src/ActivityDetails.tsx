@@ -61,118 +61,142 @@ export default function ActivityDetails({
     : departure
       ? flightTimingParts({ from: departure, to: entity })
       : undefined;
+  const hasFacts = Boolean(
+    (placeName && placeName !== e.title) ||
+    address ||
+    e.address ||
+    (e.type === "Flight" && e.flight?.number) ||
+    connection ||
+    e.endDate > e.date ||
+    e.end ||
+    e.reservation ||
+    e.notes?.trim() ||
+    e.cost > 0,
+  );
+  const hasSavedTravel = Boolean(
+    e.arrival && (!previous || e.arrival.fromId === previous.id),
+  );
+  const hasMore = Boolean(
+    hasSavedTravel ||
+    entity.createdBy ||
+    entity.updatedBy ||
+    e.fixed ||
+    (e.start && e.duration > 0),
+  );
   return (
     <div className="activity-details-body" id={`plan-details-${entity.id}`}>
-      <dl className="activity-facts">
-        {placeName && placeName !== e.title && (
-          <div>
-            <dt>Place</dt>
-            <dd>{placeName}</dd>
-          </div>
-        )}
-        {(address || e.address) && (
-          <div>
-            <dt>
-              <MapPin size={15} />
-              Address
-            </dt>
-            <dd>
-              {address || e.address}
-              {provider && (
-                <small className="google-attribution">
-                  Google Maps
-                  {attributions?.map((a, i) => (
-                    <span key={i}>
-                      {" "}
-                      ·{" "}
-                      {a.providerUri ? (
-                        <a
-                          href={a.providerUri}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {a.provider}
-                        </a>
-                      ) : (
-                        a.provider
-                      )}
-                    </span>
-                  ))}
-                </small>
-              )}
-            </dd>
-          </div>
-        )}
-        {e.type === "Flight" && e.flight?.number && (
-          <div>
-            <dt>Flight</dt>
-            <dd>{e.flight.number}</dd>
-          </div>
-        )}
-        {connection && (
-          <div>
-            <dt>Flight connection</dt>
-            <dd>
-              {connection.times}
-              {connection.duration ? ` · ${connection.duration}` : ""}
-            </dd>
-          </div>
-        )}
-        {(e.endDate > e.date || e.end) && (
-          <div>
-            <dt>Until</dt>
-            <dd>
-              {e.endDate > e.date ? e.endDate : ""}
-              {e.end
-                ? `${e.endDate > e.date ? " · " : ""}${formatTime(e.end)}`
-                : ""}
-            </dd>
-          </div>
-        )}
-        {e.reservation && (
-          <div>
-            <dt>Booking reference</dt>
-            <dd className="booking-reference">
-              <span>{e.reservation}</span>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label={`Copy booking reference for ${e.title}`}
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(e.reservation);
-                    setCopied(true);
-                    setCopyError(false);
-                  } catch {
-                    setCopyError(true);
-                  }
-                }}
-              >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-              </button>
-              <span className="visually-hidden" role="status">
-                {copied
-                  ? "Booking reference copied"
-                  : copyError
-                    ? "Copy unavailable. Select the booking reference to copy it."
-                    : ""}
-              </span>
-            </dd>
-          </div>
-        )}
-        {e.notes && (
-          <div>
-            <dt>Notes</dt>
-            <dd className="activity-note">{e.notes}</dd>
-          </div>
-        )}
-        {e.cost > 0 && (
-          <div>
-            <dt>Estimated cost</dt>
-            <dd>{money(e.cost, e.currency)}</dd>
-          </div>
-        )}
-      </dl>
+      {hasFacts && (
+        <dl className="activity-facts">
+          {placeName && placeName !== e.title && (
+            <div>
+              <dt>Place</dt>
+              <dd>{placeName}</dd>
+            </div>
+          )}
+          {(address || e.address) && (
+            <div>
+              <dt>
+                <MapPin size={15} />
+                Address
+              </dt>
+              <dd>
+                {address || e.address}
+                {provider && (
+                  <small className="google-attribution">
+                    Google Maps
+                    {attributions?.map((a, i) => (
+                      <span key={i}>
+                        {" "}
+                        ·{" "}
+                        {a.providerUri ? (
+                          <a
+                            href={a.providerUri}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {a.provider}
+                          </a>
+                        ) : (
+                          a.provider
+                        )}
+                      </span>
+                    ))}
+                  </small>
+                )}
+              </dd>
+            </div>
+          )}
+          {e.type === "Flight" && e.flight?.number && (
+            <div>
+              <dt>Flight</dt>
+              <dd>{e.flight.number}</dd>
+            </div>
+          )}
+          {connection && (
+            <div>
+              <dt>Flight connection</dt>
+              <dd>
+                {connection.times}
+                {connection.duration ? ` · ${connection.duration}` : ""}
+              </dd>
+            </div>
+          )}
+          {(e.endDate > e.date || e.end) && (
+            <div>
+              <dt>Until</dt>
+              <dd>
+                {e.endDate > e.date ? e.endDate : ""}
+                {e.end
+                  ? `${e.endDate > e.date ? " · " : ""}${formatTime(e.end)}`
+                  : ""}
+              </dd>
+            </div>
+          )}
+          {e.reservation && (
+            <div>
+              <dt>Booking reference</dt>
+              <dd className="booking-reference">
+                <span>{e.reservation}</span>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label={`Copy booking reference for ${e.title}`}
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(e.reservation);
+                      setCopied(true);
+                      setCopyError(false);
+                    } catch {
+                      setCopyError(true);
+                    }
+                  }}
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                </button>
+                <span className="visually-hidden" role="status">
+                  {copied
+                    ? "Booking reference copied"
+                    : copyError
+                      ? "Copy unavailable. Select the booking reference to copy it."
+                      : ""}
+                </span>
+              </dd>
+            </div>
+          )}
+          {e.notes?.trim() && (
+            <div>
+              <dt>Notes</dt>
+              <dd className="activity-note">{e.notes}</dd>
+            </div>
+          )}
+          {e.cost > 0 && (
+            <div>
+              <dt>Estimated cost</dt>
+              <dd>{money(e.cost, e.currency)}</dd>
+            </div>
+          )}
+        </dl>
+      )}
       <div className="activity-primary-actions">
         {directions && (
           <a
@@ -203,11 +227,11 @@ export default function ActivityDetails({
             aria-label={`Load Google details for ${e.title}`}
             onClick={onLoadPlace}
           >
-            Load place details
+            Place details
           </Button>
         )}
       </div>
-      {(e.arrival || entity.createdBy || entity.updatedBy || e.fixed) && (
+      {hasMore && (
         <details className="activity-more">
           <summary>More details</summary>
           {e.start && e.duration > 0 && (

@@ -6,6 +6,56 @@ import userEvent from "@testing-library/user-event";
 import ActivityDetails from "../src/ActivityDetails";
 import { makeEntity, type Entry } from "../src/model";
 afterEach(cleanup);
+it("omits empty facts and extra sections but keeps optional place loading available", async () => {
+  const entity = makeEntity<Entry>("entry", "trip", {
+    title: "Quiet morning",
+    type: "Activity",
+    date: "2026-12-26",
+    endDate: "2026-12-26",
+    start: "",
+    end: "",
+    duration: 60,
+    zone: "America/Bogota",
+    address: "",
+    reservation: "",
+    notes: "   ",
+    link: "",
+    cost: 0,
+    currency: "USD",
+    fixed: false,
+    order: 0,
+  });
+  entity.updatedBy = "";
+  const load = vi.fn();
+  const { container, rerender } = render(
+    <ActivityDetails
+      entity={entity}
+      entries={[entity]}
+      canEdit
+      onEdit={() => {}}
+      onLoadPlace={load}
+    />,
+  );
+  expect(container.querySelector(".activity-facts")).toBeNull();
+  expect(container.querySelector(".activity-more")).toBeNull();
+  await userEvent
+    .setup()
+    .click(
+      screen.getByRole("button", {
+        name: "Load Google details for Quiet morning",
+      }),
+    );
+  expect(load).toHaveBeenCalledOnce();
+  rerender(
+    <ActivityDetails
+      entity={{ ...entity, data: { ...entity.data, start: "09:00" } }}
+      entries={[entity]}
+      canEdit
+      onEdit={() => {}}
+    />,
+  );
+  expect(screen.getByText("Planned duration: 60 min")).toBeTruthy();
+});
 it("shows booking information, supports copying and directions, and opens editing explicitly", async () => {
   const u = userEvent.setup(),
     edit = vi.fn();
